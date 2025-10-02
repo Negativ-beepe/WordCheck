@@ -1,0 +1,117 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #FFFFFF;
+    --accent-color: #FF4136;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    font-family: 'IBM Plex Sans', sans-serif;
+    /* УБИРАЕМ ВСЕ ПРОКРУТКИ ДЛЯ СТАБИЛЬНОСТИ */
+    overflow: hidden; 
+    width: 100vw; 
+    
+    box-sizing: border-box;
+    padding-top: 2vh;
+    padding-bottom: 2vh;
+}
+
+/* 1. Счетчик слов */
+#word-counter-display {
+    position: fixed; 
+    top: 100px; 
+    left: 0; 
+    width: 100vw; 
+    text-align: center; 
+    z-index: 5; 
+
+    font-size: 40px; 
+    font-weight: 700;
+    color: var(--text-color);
+    opacity: 0.1; 
+    user-select: none;
+    pointer-events: none;
+}
+
+/* 2. Область для ввода */
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 95vw; 
+    height: auto; 
+    max-width: none;
+    margin: auto 0;
+    z-index: 10;
+}
+
+#text-area {
+    position: static; 
+    width: 100%;
+    height: 4.5em; 
+    overflow-y: scroll;
+    
+    /* Общие стили */
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'IBM Plex Sans', sans-serif; 
+    
+    font-size: 18px; 
+    line-height: 1.5; 
+    padding: 15px; 
+    resize: none;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    white-space: pre-wrap;
+    word-break: break-word;
+    
+    z-index: 1;
+    caret-color: transparent;
+    
+    /* ЭФФЕКТ ИСЧЕЗНОВЕНИЯ */
+    mask-image: linear-gradient(to top, 
+        black 0%,      
+        black 67%,      
+        rgba(0,0,0, 0.2) 80%, 
+        transparent 100% 
+    );
+    -webkit-mask-image: linear-gradient(to top, 
+        black 0%, 
+        black 67%, 
+        rgba(0,0,0, 0.2) 80%, 
+        transparent 100% 
+    );
+}
+
+#custom-cursor {
+    width: 2px;
+    height: 1.3em; 
+    background-color: var(--accent-color); 
+    position: absolute; 
+    opacity: 1;
+    z-index: 2; 
+    pointer-events: none; 
+    
+    /* ФИКС ПЛАВНОСТИ: Применяем ко ВСЕМ свойствам, чтобы наверняка */
+    transition: all 0.2s ease-out; 
+    animation: blink 1s step-end infinite;
+}
+
+#custom-cursor.is-typing {
+    animation: none;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
